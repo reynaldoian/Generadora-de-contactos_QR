@@ -1,0 +1,243 @@
+:root {
+    --primary-color: #4361ee;
+    --primary-hover: #3a56d4;
+    --secondary-color: #f8f9fa;
+    --secondary-hover: #e9ecef;
+    --accent-color: #3f37c9;
+    --text-color: #333;
+    --light-text: #6c757d;
+    --error-color: #e63946;
+    --success-color: #2a9d8f;
+    --border-radius: 8px;
+    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+header {
+    background: var(--primary-color);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+header p {
+    opacity: 0.9;
+    font-size: 0.95rem;
+}
+
+main {
+    padding: 30px 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+}
+
+.error-message {
+    color: var(--error-color);
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: block;
+    height: 0;
+    overflow: hidden;
+    transition: height 0.3s ease;
+}
+
+.error-message.show {
+    height: 20px;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.primary-btn {
+    background: var(--primary-color);
+    color: white;
+    flex: 2;
+}
+
+.primary-btn:hover {
+    background: var(--primary-hover);
+}
+
+.secondary-btn {
+    background: var(--secondary-color);
+    color: var(--text-color);
+    flex: 1;
+}
+
+.secondary-btn:hover {
+    background: var(--secondary-hover);
+}
+
+.qr-container {
+    margin-top: 30px;
+    text-align: center;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    background: var(--secondary-color);
+    transition: var(--transition);
+}
+
+.qr-container.hidden {
+    display: none;
+}
+
+.qr-header {
+    margin-bottom: 20px;
+}
+
+.qr-header h2 {
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.qrcode {
+    margin: 20px auto;
+    padding: 15px;
+    background: white;
+    border-radius: var(--border-radius);
+    display: inline-block;
+    box-shadow: var(--box-shadow);
+}
+
+.qr-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.download-btn {
+    background: var(--success-color);
+    color: white;
+    flex: 1;
+}
+
+.download-btn:hover {
+    background: #21867a;
+}
+
+.notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: var(--border-radius);
+    color: white;
+    font-weight: 500;
+    box-shadow: var(--box-shadow);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: var(--transition);
+    z-index: 1000;
+}
+
+.notification.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.notification.error {
+    background: var(--error-color);
+}
+
+.notification.success {
+    background: var(--success-color);
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--light-text);
+    font-size: 0.9rem;
+    border-top: 1px solid #eee;
+}
+
+footer i {
+    color: var(--error-color);
+}
+
+@media (max-width: 576px) {
+    .button-group, .qr-actions {
+        flex-direction: column;
+    }
+    
+    .primary-btn, .secondary-btn, .download-btn {
+        flex: 1;
+    }
+}
